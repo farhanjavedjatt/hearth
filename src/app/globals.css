@@ -1,26 +1,187 @@
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap");
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-stone-50: #F7F6F3;
+  --color-stone-100: #EEEDE8;
+  --color-stone-200: #E0DED8;
+  --color-stone-300: #C9C6BC;
+  --color-stone-400: #A8A49A;
+  --color-stone-500: #8A867D;
+  --color-stone-600: #6B6B6F;
+  --color-stone-700: #4A4A4D;
+  --color-stone-800: #2D2D30;
+  --color-stone-900: #1C1C1E;
+
+  --color-forest-50: #E8F5ED;
+  --color-forest-100: #C1E5CC;
+  --color-forest-200: #8FCCA2;
+  --color-forest-300: #5BB378;
+  --color-forest-400: #3A9A5C;
+  --color-forest-500: #2D6A4F;
+  --color-forest-600: #1B4332;
+  --color-forest-700: #143326;
+  --color-forest-800: #0D231A;
+
+  --color-gold-50: #FDF8EC;
+  --color-gold-100: #F5EACD;
+  --color-gold-200: #E8C468;
+  --color-gold-300: #D4A053;
+  --color-gold-400: #C5962A;
+  --color-gold-500: #A57C1E;
+  --color-gold-600: #7D5E17;
+
+  --color-coral-50: #FDEEEB;
+  --color-coral-100: #F5CEC5;
+  --color-coral-200: #E09082;
+  --color-coral-300: #D46B58;
+  --color-coral-400: #C44536;
+  --color-coral-500: #9E3628;
+
+  --color-moss-50: #ECF5F0;
+  --color-moss-100: #C8E4D3;
+  --color-moss-200: #8CCAAA;
+  --color-moss-300: #5BB38A;
+  --color-moss-400: #40916C;
+  --color-moss-500: #327353;
+
+  --background: var(--color-stone-50);
+  --foreground: var(--color-stone-900);
+  --card: #FFFFFF;
+  --card-foreground: var(--color-stone-900);
+  --muted: var(--color-stone-100);
+  --muted-foreground: var(--color-stone-500);
+  --border: var(--color-stone-200);
+  --primary: var(--color-forest-600);
+  --primary-foreground: #FFFFFF;
+  --accent: var(--color-gold-400);
+  --accent-foreground: var(--color-stone-900);
+  --success: var(--color-moss-400);
+  --success-foreground: #FFFFFF;
+  --destructive: var(--color-coral-400);
+  --destructive-foreground: #FFFFFF;
+  --ring: var(--color-forest-500);
+  --radius: 10px;
+  --shadow-sm: 0 1px 2px 0 rgba(28, 28, 30, 0.04);
+  --shadow: 0 1px 3px 0 rgba(28, 28, 30, 0.06), 0 1px 2px -1px rgba(28, 28, 30, 0.06);
+  --shadow-md: 0 4px 6px -1px rgba(28, 28, 30, 0.06), 0 2px 4px -2px rgba(28, 28, 30, 0.04);
+  --shadow-lg: 0 10px 15px -3px rgba(28, 28, 30, 0.06), 0 4px 6px -4px rgba(28, 28, 30, 0.04);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-ring: var(--ring);
+
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: var(--radius);
+  --radius-lg: 14px;
+  --radius-xl: 20px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: var(--border);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-stone-300);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-stone-400);
+}
+
+/* Number/currency display font */
+.font-figures {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Smooth page transitions */
+.page-enter {
+  animation: fadeSlideIn 0.3s ease-out;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Focus ring */
+*:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Input base styles */
+input, select, textarea {
+  font-family: var(--font-sans);
+}
+
+/* Safe area insets for notched phones */
+@supports (padding: env(safe-area-inset-top)) {
+  body {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+}
+
+/* Prevent iOS zoom on input focus */
+@media (max-width: 640px) {
+  input, select, textarea {
+    font-size: 16px;
+  }
+}
+
+/* Mobile chart container heights */
+@media (max-width: 640px) {
+  .h-72 { height: 14rem; }
+  .h-80 { height: 16rem; }
 }
