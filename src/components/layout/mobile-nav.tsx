@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -28,8 +29,13 @@ const navItems = [
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   async function handleSignOut() {
     const supabase = createClient();
@@ -38,16 +44,8 @@ export function MobileNav() {
     router.refresh();
   }
 
-  return (
-    <div className="lg:hidden">
-      <button
-        onClick={() => setOpen(true)}
-        className="flex items-center justify-center w-9 h-9 rounded-[var(--radius)] text-muted-foreground hover:bg-muted transition-colors"
-      >
-        <Menu className="h-5 w-5" />
-      </button>
-
-      {open && (
+  const drawer = open && mounted
+    ? createPortal(
         <>
           <div
             className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm"
@@ -119,8 +117,20 @@ export function MobileNav() {
               </button>
             </div>
           </div>
-        </>
-      )}
+        </>,
+        document.body,
+      )
+    : null;
+
+  return (
+    <div className="lg:hidden">
+      <button
+        onClick={() => setOpen(true)}
+        className="flex items-center justify-center w-9 h-9 rounded-[var(--radius)] text-muted-foreground hover:bg-muted transition-colors"
+      >
+        <Menu className="h-5 w-5" />
+      </button>
+      {drawer}
     </div>
   );
 }

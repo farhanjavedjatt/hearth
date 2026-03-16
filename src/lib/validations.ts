@@ -61,6 +61,26 @@ export const savingsGoalSchema = z.object({
 
 export type SavingsGoalFormValues = z.infer<typeof savingsGoalSchema>;
 
+export const recurringTransactionSchema = z.object({
+  type: z.enum(["income", "expense", "transfer"]),
+  amount: z.coerce
+    .number()
+    .positive("Amount must be greater than 0")
+    .max(999999999, "Amount too large"),
+  description: z
+    .string()
+    .min(1, "Description is required")
+    .max(200, "Description too long"),
+  category_id: z.string().nullable().optional(),
+  account_id: z.string().min(1, "Please choose an account"),
+  to_account_id: z.string().nullable().optional(),
+  frequency: z.enum(["daily", "weekly", "biweekly", "monthly", "quarterly", "yearly"]),
+  next_date: z.string().min(1, "Next date is required"),
+  end_date: z.string().nullable().optional(),
+});
+
+export type RecurringTransactionFormValues = z.infer<typeof recurringTransactionSchema>;
+
 export const loginSchema = z.object({
   email: z.string().email("Enter a valid email"),
   password: z.string().min(6, "Password must be at least 6 characters"),

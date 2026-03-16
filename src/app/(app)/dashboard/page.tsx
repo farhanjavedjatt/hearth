@@ -244,13 +244,30 @@ async function BillsSection() {
   const today = new Date().toISOString().slice(0, 10);
   const thirtyDays = new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10);
 
-  const { data } = await supabase
-    .from("recurring_transactions")
-    .select("*, categories(name, color)")
-    .eq("is_active", true)
-    .gte("next_date", today)
-    .lte("next_date", thirtyDays)
-    .order("next_date") as { data: RecurringWithCategory[] | null };
+  const [recurringRes, accountsRes, categoriesRes] = await Promise.all([
+    supabase
+      .from("recurring_transactions")
+      .select("*, categories(name, color)")
+      .eq("is_active", true)
+      .gte("next_date", today)
+      .lte("next_date", thirtyDays)
+      .order("next_date"),
+    supabase
+      .from("accounts")
+      .select("*")
+      .eq("is_active", true)
+      .order("sort_order"),
+    supabase
+      .from("categories")
+      .select("*")
+      .order("sort_order"),
+  ]);
 
-  return <UpcomingBills recurring={data ?? []} />;
+  return (
+    <UpcomingBills
+      recurring={(recurringRes.data ?? []) as RecurringWithCategory[]}
+      accounts={accountsRes.data ?? []}
+      categories={categoriesRes.data ?? []}
+    />
+  );
 }

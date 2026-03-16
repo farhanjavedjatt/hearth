@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { Sidebar } from "@/components/layout/sidebar";
 import { Header } from "@/components/layout/header";
+import { BottomNav } from "@/components/layout/bottom-nav";
 import { RealtimeProvider } from "@/components/layout/realtime-provider";
 
 export default async function AppLayout({
@@ -33,8 +34,11 @@ export default async function AppLayout({
         <Sidebar />
         <div className="lg:pl-64">
           <Header userName={userName} />
-          <main className="p-4 lg:p-8 page-enter">{children}</main>
+          <main className="p-4 lg:p-8 pb-20 lg:pb-8 page-enter">
+            {children}
+          </main>
         </div>
+        <BottomNav />
       </div>
     </RealtimeProvider>
   );
